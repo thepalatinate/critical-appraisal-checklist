@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Appraisal Checklist · Quantitative studies (CASP-based)</title>
+<meta name="description" content="Interactive, item-level critical appraisal checklist for quantitative studies, organised around the CASP 2024 checklists.">
+<style>
+:root{
+  --paper:#faf9f6; --card:#ffffff; --ink:#1d2125; --muted:#5d646c; --line:#e3e0d9; --soft:#f2f0ea;
+  --accent:#0e6e64; --accent-soft:#e3f1ee;
+  --yes:#1f7a3d; --yes-bg:#e5f4e9; --partly:#9a6400; --partly-bg:#fbf0d9; --no:#b42318; --no-bg:#fbe6e4;
+  --ct:#5b4a9a; --ct-bg:#eeeafb; --na:#6b7280; --na-bg:#eef0f2;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#15181b; --card:#1c2024; --ink:#e7e9ea; --muted:#a3aab2; --line:#2e343a; --soft:#23282d;
+    --accent:#4fc1b2; --accent-soft:#183531;
+    --yes:#6fd08f; --yes-bg:#173222; --partly:#f0bd5a; --partly-bg:#382b12; --no:#f28b82; --no-bg:#3a1c1a;
+    --ct:#b8a8f5; --ct-bg:#2a2445; --na:#a3aab2; --na-bg:#272c31; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.1px;margin-right:auto}
+.brand small{display:block;font:12.5px var(--sans);color:var(--muted);font-weight:400}
+.prog{min-width:180px}
+.prog .bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.prog .lab{font-size:12px;color:var(--muted);margin-top:3px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:20px}
+nav.side{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+nav.side a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side a .n{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+nav.side .grp{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:14px 10px 4px}
+main{min-width:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25}
+h1{font-size:28px;margin:4px 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+h3{font-size:16.5px;margin:22px 0 8px;font-family:var(--sans)}
+.lead{color:var(--muted);max-width:70ch}
+.casp-note{display:inline-block;font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin:2px 0 8px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.tools input[type=search]{flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.tools label{font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;scroll-margin-top:100px}
+.item.flash{box-shadow:0 0 0 3px var(--accent)}
+.ihead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ititle{display:flex;gap:10px;align-items:baseline;min-width:240px;flex:1}
+.iid{font:600 12px var(--sans);color:var(--muted);background:var(--soft);border-radius:5px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.ititle b{font-weight:600}
+.ichk{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-shrink:0}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line);padding:5px 9px;font-size:12.5px;background:var(--card);color:var(--muted)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true][data-v=yes]{background:var(--yes-bg);color:var(--yes);font-weight:600}
+.seg button[aria-pressed=true][data-v=partly]{background:var(--partly-bg);color:var(--partly);font-weight:600}
+.seg button[aria-pressed=true][data-v=no]{background:var(--no-bg);color:var(--no);font-weight:600}
+.seg button[aria-pressed=true][data-v=ct]{background:var(--ct-bg);color:var(--ct);font-weight:600}
+.seg button[aria-pressed=true][data-v=na]{background:var(--na-bg);color:var(--na);font-weight:600}
+details.guide{margin-top:8px}
+details.guide summary{cursor:pointer;font-size:13px;color:var(--accent);list-style:none}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::before{content:"▸ ";}
+details.guide[open] summary::before{content:"▾ ";}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gg div{font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--soft)}
+.gg div.good{background:var(--yes-bg)}
+.gg div.red{background:var(--no-bg)}
+.gg div b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;color:var(--muted)}
+textarea,input[type=text],input[type=date],select{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.item textarea{margin-top:8px;min-height:34px;height:34px;resize:vertical;font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font:600 11.5px var(--sans);padding:2px 6px;border-radius:5px;margin:2px 3px 2px 0;cursor:pointer;border:1px solid transparent;background:var(--soft);color:var(--muted)}
+.chip.yes{background:var(--yes-bg);color:var(--yes)} .chip.partly{background:var(--partly-bg);color:var(--partly)}
+.chip.no{background:var(--no-bg);color:var(--no)} .chip.ct{background:var(--ct-bg);color:var(--ct)} .chip.na{background:var(--na-bg);color:var(--na)}
+.verdict{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.vbadge{font:600 18px var(--serif);padding:10px 16px;border-radius:10px}
+.vbadge.high{background:var(--yes-bg);color:var(--yes)} .vbadge.mod{background:var(--partly-bg);color:var(--partly)}
+.vbadge.low{background:var(--no-bg);color:var(--no)} .vbadge.none{background:var(--soft);color:var(--muted)}
+.big{font:600 34px var(--serif);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.check input{margin-top:4px;accent-color:var(--no)}
+.view{display:none}.view.on{display:block}
+footer{max-width:1180px;margin:30px auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;padding:14px}
+  nav.side{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  nav.side .grp{display:none}
+  nav.side a{white-space:nowrap}
+  .gg,.grid2{grid-template-columns:1fr}
+  .prog{order:3;width:100%}
+  header.top{position:static}
+  .brand small{display:none}
+}
+@media print{
+  header.top,nav.side,.tools,.btns,details.guide summary{display:none!important}
+  .wrap{display:block;padding:0}
+  .view{display:block!important}
+  details.guide{display:none}
+  .item{break-inside:avoid;border-color:#ccc}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Critical Appraisal Checklist<small>Quantitative studies · organised around the CASP 2024 checklists</small></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><div class="lab" id="plab">0 of 0 items rated</div></div>
+  <div class="btns">
+    <button class="primary" id="bMd" title="Download your appraisal as a Markdown report">Export report</button>
+    <button id="bSave" title="Save your progress as a JSON file">Save</button>
+    <button id="bLoad" title="Load a saved JSON file">Load</button>
+    <button id="bPrint">Print</button>
+    <button id="bReset" title="Clear all answers">Reset</button>
+    <input type="file" id="fLoad" accept=".json,application/json" hidden>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <nav class="side" id="nav"></nav>
+  <main id="main"></main>
+</div>
+<footer>
+  Built from the <a href="https://github.com/thepalatinate/critical-appraisal-checklist">Critical Appraisal Guideline for Postgraduate Students</a>.
+  CASP question labels are short paraphrases; always work from the official <a href="https://casp-uk.net/casp-tools-checklists/">CASP checklist</a> for your design.
+  Your answers are kept in this browser only; use Save to keep a copy.
+</footer>
+
+<script>
+const DATA = /*DATA*/null;
+const RATINGS = [["yes","Yes"],["partly","Partly"],["no","No"],["ct","Can't tell"],["na","N/A"]];
+const CASP_ANS = [["yes","Yes"],["no","No"],["ct","Can't tell"]];
+const SCORE = {yes:2, partly:1, no:0, ct:0};
+const LABEL = Object.fromEntries(RATINGS);
+const KEY = "cac-v1";
+const items = DATA.items, byId = Object.fromEntries(items.map(i=>[i.id,i]));
+
+let S = blank();
+function blank(){ return {meta:{title:"",authors:"",journal:"",year:"",doi:"",appraiser:"",date:new Date().toISOString().slice(0,10),design:"rct"},
+  ratings:{}, notes:{}, casp:{}, fatal:[], applic:{}, narrative:{summary:"",strengths:"",weaknesses:"",implications:""}}; }
+function load(){ try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(blank(), JSON.parse(raw)); } }catch(e){} }
+let saveT; function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} },250); }
+
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g,"$1<em>$2</em>")
+  .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+const h = (tag, attrs={}, html="") => { const e=document.createElement(tag); for(const[k,v] of Object.entries(attrs)){ if(k==="class") e.className=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);} if(html) e.innerHTML=html; return e; };
+
+const VIEWS = [
+  {id:"start", label:"1 · Paper and design", group:null},
+  {id:"pre", label:"Preliminary (A–E, J)", group:"Detailed items", parts:["A","B","C","D","E","J"]},
+  {id:"secA", label:"Section A · Validity", group:"Detailed items", parts:["F","G"]},
+  {id:"secB", label:"Section B · Results", group:"Detailed items", parts:["H"]},
+  {id:"secC", label:"Section C · Local use", group:"Detailed items", parts:["I"]},
+  {id:"casp", label:"CASP answers", group:"Judgement"},
+  {id:"summary", label:"Summary and verdict", group:"Judgement"},
+];
+let current = "start", filterText = "", onlyOpen = false;
+
+function navCount(v){ if(!v.parts) return ""; const its = items.filter(i=>v.parts.includes(i.part)); const r = its.filter(i=>S.ratings[i.id]).length; return `${r}/${its.length}`; }
+function renderNav(){
+  const nav = document.getElementById("nav"); nav.innerHTML=""; let g=null;
+  for(const v of VIEWS){
+    if(v.group && v.group!==g){ g=v.group; nav.appendChild(h("div",{class:"grp"},esc(g))); }
+    const a = h("a",{href:"#"+v.id, class: v.id===current?"on":""}, `<span>${esc(v.label)}</span><span class="n">${navCount(v)}</span>`);
+    a.addEventListener("click",ev=>{ev.preventDefault(); show(v.id);});
+    nav.appendChild(a);
+    if(v.id===current && window.innerWidth<860) setTimeout(()=>a.scrollIntoView({inline:"center",block:"nearest"}),0);
+  }
+}
+function progress(){
+  const r = items.filter(i=>S.ratings[i.id]).length;
+  document.getElementById("pbar").style.width = (100*r/items.length)+"%";
+  document.getElementById("plab").textContent = `${r} of ${items.length} items rated`;
+  renderNav();
+}
+
+function seg(options, value, onpick, label){
+  const s = h("div",{class:"seg", role:"group", "aria-label":label});
+  for(const [v,l] of options){
+    const b = h("button",{type:"button","data-v":v,"aria-pressed":String(value===v)}, esc(l));
+    b.addEventListener("click",()=>{ const nv = (value===v)?null:v; value=nv; onpick(nv); for(const x of s.children) x.setAttribute("aria-pressed", String(x.dataset.v===nv)); });
+    s.appendChild(b);
+  }
+  return s;
+}
+
+function itemCard(it){
+  const c = h("div",{class:"item", id:"item-"+it.id});
+  const head = h("div",{class:"ihead"});
+  head.appendChild(h("div",{class:"ititle"},`<span class="iid">${esc(it.id)}</span><div><b>${md(it.title)}</b><p class="ichk">${md(it.check)}</p></div>`));
+  head.appendChild(seg(RATINGS, S.ratings[it.id]||null, v=>{ if(v) S.ratings[it.id]=v; else delete S.ratings[it.id]; save(); progress(); }, "Rating for "+it.id));
+  c.appendChild(head);
+  if(it.good||it.red){
+    const d = h("details",{class:"guide"}); d.appendChild(h("summary",{},"Good practice and red flags"));
+    const gg = h("div",{class:"gg"});
+    if(it.good) gg.appendChild(h("div",{class:"good"},`<b>Good practice / benchmark</b>${md(it.good)}`)); else gg.style.gridTemplateColumns="1fr";
+    gg.appendChild(h("div",{class:"red"},`<b>Red flags</b>${md(it.red||"—")}`));
+    d.appendChild(gg); c.appendChild(d);
+  }
+  const ta = h("textarea",{placeholder:"Evidence and notes (page, table, line)…","aria-label":"Notes for "+it.id});
+  ta.value = S.notes[it.id]||""; ta.addEventListener("input",()=>{ S.notes[it.id]=ta.value; save(); });
+  c.appendChild(ta);
+  return c;
+}
+
+function viewParts(v){
+  const m = h("div");
+  m.appendChild(h("h1",{},esc(DATA.groups[v.id])));
+  m.appendChild(h("p",{class:"lead"}, v.id==="pre" ? "CASP does not ask about these elements. Use them to judge credibility, transparency and reporting quality, and as supporting evidence for your CASP answers." :
+    "Rate each item, open the guidance where you are unsure, and note where the evidence is. These ratings support your answers on the CASP tab."));
+  const tools = h("div",{class:"tools"});
+  const q = h("input",{type:"search",placeholder:"Filter items (e.g. blinding, sample size)…","aria-label":"Filter items"}); q.value=filterText;
+  const lab = h("label",{},`<input type="checkbox" ${onlyOpen?"checked":""}> Unrated only`);
+  tools.append(q,lab); m.appendChild(tools);
+  const body = h("div"); m.appendChild(body);
+  const draw = ()=>{
+    body.innerHTML=""; const f = filterText.toLowerCase();
+    for(const p of v.parts){
+      const P = DATA.parts[p];
+      const its = items.filter(i=>i.part===p && (!f || (i.id+" "+i.title+" "+i.check+" "+i.good+" "+i.red).toLowerCase().includes(f)) && (!onlyOpen || !S.ratings[i.id]));
+      if(!its.length) continue;
+      body.appendChild(h("h2",{},`Part ${p}: ${esc(P.title)}`));
+      if(P.intro && !f) body.appendChild(h("p",{class:"lead small"},md(P.intro)));
+      if(P.casp) body.appendChild(h("span",{class:"casp-note"},md(P.casp)));
+      let sec=null;
+      for(const it of its){
+        if(it.section!==sec){ sec=it.section; if(sec){ body.appendChild(h("h3",{},esc(sec))); if(it.casp && it.casp!==P.casp) body.appendChild(h("span",{class:"casp-note"},md(it.casp))); } }
+        body.appendChild(itemCard(it));
+      }
+    }
+    if(!body.children.length) body.appendChild(h("p",{class:"muted"},"No items match."));
+  };
+  q.addEventListener("input",()=>{filterText=q.value; draw();});
+  lab.querySelector("input").addEventListener("change",e=>{onlyOpen=e.target.checked; draw();});
+  draw(); return m;
+}
+
+function viewStart(){
+  const m = h("div");
+  m.appendChild(h("h1",{},"Paper and design"));
+  m.appendChild(h("p",{class:"lead"},"Record the paper, then classify the design yourself from what was actually done, not from the authors' label. The design decides which CASP checklist you answer."));
+  const p = h("div",{class:"panel"}); const g = h("div",{class:"grid2"});
+  const F = [["title","Paper title"],["authors","Authors"],["journal","Journal"],["year","Year"],["doi","DOI or link"],["appraiser","Appraised by"]];
+  for(const [k,l] of F){ const f=h("div",{class:"field"}); f.appendChild(h("label",{},esc(l))); const i=h("input",{type:"text"}); i.value=S.meta[k]||""; i.addEventListener("input",()=>{S.meta[k]=i.value;save();}); f.appendChild(i); g.appendChild(f); }
+  const fd=h("div",{class:"field"}); fd.appendChild(h("label",{},"Appraisal date")); const di=h("input",{type:"date"}); di.value=S.meta.date||""; di.addEventListener("input",()=>{S.meta.date=di.value;save();}); fd.appendChild(di); g.appendChild(fd);
+  const fs=h("div",{class:"field"}); fs.appendChild(h("label",{},"Study design (sets the CASP checklist)")); const sel=h("select");
+  const opts = [["rct","Randomised controlled trial"],["cohort","Cohort study (also non-randomised intervention studies)"],["casecontrol","Case-control study"],
+    ["crosssectional","Cross-sectional study"],["diagnostic","Diagnostic accuracy study"],["prediction","Clinical prediction rule / model"],["economic","Economic evaluation"],["sr","Systematic review / meta-analysis"]];
+  for(const [v,l] of opts){ const o=h("option",{value:v},esc(l)); if(S.meta.design===v) o.selected=true; sel.appendChild(o); }
+  sel.addEventListener("change",()=>{S.meta.design=sel.value;save();}); fs.appendChild(sel); g.appendChild(fs);
+  p.appendChild(g); m.appendChild(p);
+  m.appendChild(h("h2",{},"Identify the design"));
+  const steps = [["Does it pool the results of other studies?","Systematic review / meta-analysis"],["Did investigators assign the intervention at random?","Randomised controlled trial"],
+    ["Did investigators assign it, but not at random?","Non-randomised / quasi-experimental (use the cohort checklist; ROBINS-I)"],["Does it compare a test with a reference standard?","Diagnostic accuracy study"],
+    ["Is there no comparison group (cases or a sample described)?","Case report, case series or descriptive survey"],["Were people grouped by exposure, then followed to the outcome?","Cohort study (prospective or retrospective)"],
+    ["Were people grouped by outcome, with exposure traced back?","Case-control study"],["None of the above: exposure and outcome measured at one time","Analytical cross-sectional study"]];
+  const t = h("table",{},"<thead><tr><th>#</th><th>Ask in order; stop at the first yes</th><th>Design</th></tr></thead>"); const tb=h("tbody");
+  steps.forEach(([q,d],i)=>tb.appendChild(h("tr",{},`<td>${i+1}</td><td>${esc(q)}</td><td><b>${esc(d)}</b></td>`))); t.appendChild(tb);
+  const p2=h("div",{class:"panel"}); p2.appendChild(t); m.appendChild(p2);
+  m.appendChild(h("p",{class:"small muted"},'Decision trees for sampling, statistical tests, effect measures and causal claims are in the <a href="https://github.com/thepalatinate/critical-appraisal-checklist/blob/main/GUIDE.md#decision-algorithms">guideline</a>.'));
+  const nx = h("button",{class:"primary"},"Start the preliminary appraisal →"); nx.addEventListener("click",()=>show("pre")); m.appendChild(nx);
+  return m;
+}
+
+function chipFor(id){
+  const r=S.ratings[id]; const c=h("span",{class:"chip "+(r||""), title: byId[id].title+(r?": "+LABEL[r]:": not rated")}, esc(id));
+  c.addEventListener("click",()=>jumpTo(id)); return c;
+}
+function jumpTo(id){
+  const it=byId[id]; const v=VIEWS.find(v=>v.parts&&v.parts.includes(it.part)); filterText=""; onlyOpen=false; show(v.id);
+  setTimeout(()=>{ const el=document.getElementById("item-"+id); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1400);} },60);
+}
+
+function caspQuestions(){
+  const d=S.meta.design; if(DATA.casp[d]) return {name:DATA.casp[d].name,url:DATA.casp[d].url,sections:DATA.casp[d].sections,qs:DATA.casp[d].questions,generic:false};
+  const o=DATA.otherDesigns[d]; const qs=[]; for(let i=1;i<=12;i++) qs.push(["",String(i),"",[]]);
+  return {name:o[0],url:o[1],sections:{},qs,generic:true};
+}
+function viewCasp(){
+  const m=h("div"); const C=caspQuestions();
+  m.appendChild(h("h1",{},"CASP answers"));
+  m.appendChild(h("p",{class:"lead"},`Checklist: <b>${esc(C.name)}</b> (change the design on the first tab). Answer each question Yes, No or Can't tell and give your reason. Coloured chips show how you rated the supporting items; click one to jump to it. Labels are short paraphrases: work from the <a href="${esc(C.url)}" target="_blank" rel="noopener">official CASP checklist</a>.`));
+  if(C.generic) m.appendChild(h("p",{class:"panel small"},"This design has its own CASP checklist. Copy each question number and wording from the official form into the rows below, then answer it. Use the Stage 0 and Part G items as supporting evidence."));
+  let sec=null, panel=null;
+  for(const [s,q,label,sup] of C.qs){
+    if(s!==sec || !panel){ sec=s; panel=h("div",{class:"panel"}); if(s) panel.appendChild(h("h3",{style:"margin-top:0"},`Section ${esc(s)}: ${esc(C.sections[s]||"")}`)); m.appendChild(panel); }
+    const key=S.meta.design+":"+q; const st=S.casp[key]||(S.casp[key]={ans:null,reason:"",label:""});
+    const row=h("div",{class:"item"}); const head=h("div",{class:"ihead"});
+    const tl=h("div",{class:"ititle"});
+    tl.appendChild(h("span",{class:"iid"},"Q"+esc(q)));
+    const tw=h("div");
+    if(C.generic){ const inp=h("input",{type:"text",placeholder:"Question from the official checklist"}); inp.value=st.label||""; inp.addEventListener("input",()=>{st.label=inp.value;save();}); tw.appendChild(inp); }
+    else tw.appendChild(h("b",{},esc(label)));
+    if(sup.length){ const cs=h("div",{style:"margin-top:4px"}); sup.forEach(id=>cs.appendChild(chipFor(id))); tw.appendChild(cs); }
+    tl.appendChild(tw); head.appendChild(tl);
+    head.appendChild(seg(CASP_ANS, st.ans, v=>{st.ans=v;save();}, "CASP answer Q"+q));
+    row.appendChild(head);
+    const ta=h("textarea",{placeholder:"Reason, with page, table or line…"}); ta.value=st.reason||""; ta.addEventListener("input",()=>{st.reason=ta.value;save();}); row.appendChild(ta);
+    panel.appendChild(row);
+  }
+  return m;
+}
+
+function computeScores(){
+  const per={}; for(const p of DATA.partOrder) per[p]={rated:0,total:0,pts:0,max:0,ct:0,no:0};
+  for(const it of items){ const r=S.ratings[it.id]; const P=per[it.part]; P.total++; if(!r) continue; P.rated++; if(r==="na") continue; P.pts+=SCORE[r]; P.max+=2; if(r==="ct") P.ct++; if(r==="no") P.no++; }
+  const wg={}; for(const p of DATA.partOrder){ const g=DATA.weightGroupOf[p]; wg[g]=wg[g]||{pts:0,max:0}; wg[g].pts+=per[p].pts; wg[g].max+=per[p].max; }
+  let wsum=0, wtot=0; for(const [g,w] of Object.entries(DATA.weights)){ if(wg[g]&&wg[g].max){ wsum+=w*wg[g].pts/wg[g].max; wtot+=w; } }
+  const weighted = wtot? 100*wsum/wtot : null;
+  const fatal = (S.fatal||[]).some(Boolean);
+  let verdict="none", vlabel="Not enough ratings yet";
+  if(fatal){ verdict="low"; vlabel="Low quality / high risk of bias (fatal flaw)"; }
+  else if(weighted!==null && items.filter(i=>S.ratings[i.id]).length < items.length/2){ verdict="none"; vlabel="Provisional: rate at least half the items for a verdict"; }
+  else if(weighted!==null){ if(weighted>=75){verdict="high";vlabel="High quality / low risk of bias";} else if(weighted>=50){verdict="mod";vlabel="Moderate quality / some concerns";} else {verdict="low";vlabel="Low quality / high risk of bias";} }
+  const rated=items.filter(i=>S.ratings[i.id]).length;
+  return {per,wg,weighted,fatal,verdict,vlabel,rated,coverage:Math.round(100*rated/items.length)};
+}
+
+function viewSummary(){
+  const m=h("div"); const R=computeScores();
+  m.appendChild(h("h1",{},"Summary and verdict"));
+  m.appendChild(h("p",{class:"lead"},"CASP itself recommends no scoring system: the score below is an optional study aid for the detailed items. A single fatal flaw outweighs any total, and many Can't tell answers mean the findings should be read with caution."));
+  const vp=h("div",{class:"panel verdict"});
+  vp.appendChild(h("div",{},`<div class="muted small">Weighted item score</div><div class="big">${R.weighted===null?"—":Math.round(R.weighted)+"%"}</div><div class="muted small">${R.coverage}% of items rated</div>`));
+  vp.appendChild(h("div",{class:"vbadge "+R.verdict},esc(R.vlabel)));
+  m.appendChild(vp);
+  m.appendChild(h("h2",{},"Fatal flaws"));
+  const fp=h("div",{class:"panel"});
+  DATA.fatalFlaws.forEach((f,i)=>{ const l=h("label",{class:"check"}); const cb=h("input",{type:"checkbox"}); cb.checked=!!(S.fatal||[])[i]; cb.addEventListener("change",()=>{ S.fatal=S.fatal||[]; S.fatal[i]=cb.checked; save(); render(); }); l.appendChild(cb); l.appendChild(h("span",{},md(f))); fp.appendChild(l); });
+  m.appendChild(fp);
+  m.appendChild(h("h2",{},"Scores by part"));
+  const t=h("table",{},'<thead><tr><th>Part</th><th class="num">Rated</th><th class="num">Score</th><th class="num">No</th><th class="num">Can\'t tell</th></tr></thead>'); const tb=h("tbody");
+  for(const p of DATA.partOrder){ const P=R.per[p]; tb.appendChild(h("tr",{},`<td>${p} · ${esc(DATA.parts[p].title)}</td><td class="num">${P.rated}/${P.total}</td><td class="num">${P.max?Math.round(100*P.pts/P.max)+"%":"—"}</td><td class="num">${P.no||""}</td><td class="num">${P.ct||""}</td>`)); }
+  t.appendChild(tb); const tp=h("div",{class:"panel"}); tp.appendChild(t);
+  tp.appendChild(h("p",{class:"small muted"},"Weights: internal validity (G, H) 50% · interpretation (F, I) 20% · reporting and transparency (C, D, E, J) 20% · authors and publication context (A, B) 10%. Verdict: ≥ 75% high, 50–74% moderate, < 50% low; cut-offs are teaching conventions, not validated thresholds."));
+  m.appendChild(tp);
+  m.appendChild(h("h2",{},"Applicability"));
+  const ap=h("div",{class:"panel"});
+  const AQ=["Are the participants similar to my population (age, severity, comorbidities, setting, country, health system)?","Is the intervention feasible, affordable and acceptable here?","Were all patient-important outcomes considered, including harms and costs?","Do the likely benefits outweigh the harms and costs for my population?"];
+  AQ.forEach((q,i)=>{ const row=h("div",{class:"ihead",style:"padding:6px 0;border-bottom:1px solid var(--line)"}); row.appendChild(h("div",{style:"flex:1;min-width:220px"},esc(q))); row.appendChild(seg(CASP_ANS,(S.applic||{})[i]||null,v=>{S.applic=S.applic||{};S.applic[i]=v;save();},"Applicability "+(i+1))); ap.appendChild(row); });
+  m.appendChild(ap);
+  m.appendChild(h("h2",{},"Your write-up"));
+  const np=h("div",{class:"panel"});
+  for(const [k,l,ph] of [["summary","Summary of the study","Question (PICO), design, setting, sample, main result with effect size and 95% CI, authors' conclusion"],["strengths","Strengths","Three to five, each with evidence"],["weaknesses","Weaknesses","Ranked; for each, likely direction of bias and whether reporting or conduct"],["implications","Verdict and implications","Validity, importance, applicability; implications for practice or research"]]){
+    const f=h("div",{class:"field",style:"margin-bottom:12px"}); f.appendChild(h("label",{},esc(l))); const ta=h("textarea",{placeholder:ph,style:"min-height:80px"}); ta.value=(S.narrative||{})[k]||""; ta.addEventListener("input",()=>{S.narrative[k]=ta.value;save();}); f.appendChild(ta); np.appendChild(f); }
+  m.appendChild(np);
+  const b=h("button",{class:"primary"},"Export report as Markdown"); b.addEventListener("click",exportMd); m.appendChild(b);
+  return m;
+}
+
+function show(id){ current=id; render(); window.scrollTo({top:0}); try{history.replaceState(null,"","#"+id);}catch(e){} }
+function render(){
+  const main=document.getElementById("main"); main.innerHTML="";
+  const v=VIEWS.find(x=>x.id===current)||VIEWS[0];
+  for(const el of document.querySelectorAll(".view")) el.remove();
+  const node = v.id==="start"?viewStart(): v.id==="casp"?viewCasp(): v.id==="summary"?viewSummary(): viewParts(v);
+  main.appendChild(node);
+  const i=VIEWS.indexOf(v);
+  const pager=h("div",{style:"display:flex;justify-content:space-between;margin-top:24px;gap:8px"});
+  if(i>0){ const b=h("button",{},"← "+esc(VIEWS[i-1].label)); b.addEventListener("click",()=>show(VIEWS[i-1].id)); pager.appendChild(b);} else pager.appendChild(h("span"));
+  if(i<VIEWS.length-1){ const b=h("button",{},esc(VIEWS[i+1].label)+" →"); b.addEventListener("click",()=>show(VIEWS[i+1].id)); pager.appendChild(b);}
+  main.appendChild(pager);
+  progress();
+}
+
+function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function slug(s){ return (s||"appraisal").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"appraisal"; }
+function exportMd(){
+  const R=computeScores(), M=S.meta, C=caspQuestions(), L=[];
+  L.push(`# Critical appraisal: ${M.title||"Untitled paper"}`,"");
+  L.push(`- **Authors:** ${M.authors||"—"}`,`- **Journal, year:** ${M.journal||"—"} ${M.year||""}`,`- **DOI / link:** ${M.doi||"—"}`,`- **Design / CASP checklist:** ${C.name}`,`- **Appraised by:** ${M.appraiser||"—"} on ${M.date||"—"}`,"");
+  L.push("## Verdict","",`**${R.vlabel}** · weighted item score ${R.weighted===null?"—":Math.round(R.weighted)+"%"} · ${R.coverage}% of items rated`,"");
+  const ff=DATA.fatalFlaws.filter((f,i)=>(S.fatal||[])[i]); L.push("**Fatal flaws:** "+(ff.length?"":"none identified"),""); ff.forEach(f=>L.push("- "+f)); if(ff.length) L.push("");
+  const N=S.narrative||{};
+  for(const [k,t] of [["summary","Summary"],["strengths","Strengths"],["weaknesses","Weaknesses"],["implications","Verdict and implications"]]) if(N[k]) L.push(`## ${t}`,"",N[k],"");
+  L.push(`## CASP answers (${C.name})`,"","| Q | Question | Answer | Reason |","| --- | --- | --- | --- |");
+  for(const [s,q,label] of C.qs){ const st=S.casp[S.meta.design+":"+q]||{}; const lab=C.generic?(st.label||""):label; if(C.generic && !lab && !st.ans) continue; L.push(`| ${s}${q} | ${lab} | ${st.ans?({yes:"Yes",no:"No",ct:"Can't tell"})[st.ans]:""} | ${(st.reason||"").replace(/\n/g," ").replace(/\|/g,"/")} |`); }
+  L.push("");
+  const AQ=["Participants similar to my population","Intervention feasible here","All important outcomes considered","Benefits outweigh harms and costs"];
+  L.push("## Applicability",""); AQ.forEach((q,i)=>{ const a=(S.applic||{})[i]; L.push(`- ${q}: ${a?({yes:"Yes",no:"No",ct:"Can't tell"})[a]:"—"}`); }); L.push("");
+  L.push("## Scores by part","","| Part | Rated | Score | No | Can't tell |","| --- | --- | --- | --- | --- |");
+  for(const p of DATA.partOrder){ const P=R.per[p]; L.push(`| ${p} · ${DATA.parts[p].title} | ${P.rated}/${P.total} | ${P.max?Math.round(100*P.pts/P.max)+"%":"—"} | ${P.no} | ${P.ct} |`); }
+  L.push("","## Item ratings","");
+  for(const p of DATA.partOrder){ const its=items.filter(i=>i.part===p && (S.ratings[i.id]||S.notes[i.id])); if(!its.length) continue; L.push(`### Part ${p}: ${DATA.parts[p].title}`,"","| Item | Rating | Evidence and notes |","| --- | --- | --- |");
+    its.forEach(i=>L.push(`| ${i.id} ${i.title} | ${S.ratings[i.id]?LABEL[S.ratings[i.id]]:""} | ${(S.notes[i.id]||"").replace(/\n/g," ").replace(/\|/g,"/")} |`)); L.push(""); }
+  L.push("---",`Generated with the CASP-based Critical Appraisal Checklist (v${DATA.version}).`);
+  download(`appraisal-${slug(M.title)}.md`, L.join("\n"), "text/markdown");
+}
+
+document.getElementById("bMd").addEventListener("click",exportMd);
+document.getElementById("bSave").addEventListener("click",()=>download(`appraisal-${slug(S.meta.title)}.json`, JSON.stringify(S,null,1), "application/json"));
+document.getElementById("bLoad").addEventListener("click",()=>document.getElementById("fLoad").click());
+document.getElementById("fLoad").addEventListener("change",e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ S=Object.assign(blank(),JSON.parse(t)); save(); render(); }catch(err){ document.getElementById("plab").textContent="That file could not be read."; } }); e.target.value=""; });
+document.getElementById("bPrint").addEventListener("click",()=>window.print());
+let resetArmed=false;
+document.getElementById("bReset").addEventListener("click",e=>{ const b=e.currentTarget; if(!resetArmed){ resetArmed=true; b.textContent="Click again to clear"; setTimeout(()=>{resetArmed=false;b.textContent="Reset";},3000); return; } resetArmed=false; b.textContent="Reset"; S=blank(); save(); show("start"); });
+
+load();
+const hv=(location.hash||"").slice(1); if(VIEWS.some(v=>v.id===hv)) current=hv;
+render();
+</script>
+</body>
+</html>
